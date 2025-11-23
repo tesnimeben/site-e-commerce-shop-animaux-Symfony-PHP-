@@ -1,0 +1,53 @@
+# Routes principales
+app_home:
+    path: /
+    controller: App\Controller\HomeController::index
+
+app_animals:
+    path: /animaux
+    controller: App\Controller\AnimalController::index
+
+app_animal_detail:
+    path: /animal/{id}
+    controller: App\Controller\AnimalController::show
+
+app_food:
+    path: /nourriture
+    controller: App\Controller\NourritureController::index
+
+app_accessories:
+    path: /accessoires
+    controller: App\Controller\AccessoireController::index
+
+app_vets:
+    path: /veterinaires
+    controller: App\Controller\CategoryController::vets
+
+# Panier
+app_cart:
+    path: /panier
+    controller: App\Controller\CartController::index
+
+app_cart_add:
+    path: /panier/ajouter/{id}
+    controller: App\Controller\CartController::add
+    methods: [POST]
+
+app_cart_remove:
+    path: /panier/retirer/{id}
+    controller: App\Controller\CartController::remove
+    methods: [POST]
+
+# Recherche
+app_search:
+    path: /recherche
+    controller: App\Controller\HomeController::search
+
+# Profil et favoris
+app_profile:
+    path: /profil
+    controller: App\Controller\UserController::profile
+
+app_favorites:
+    path: /favoris
+    controller: App\Controller\UserController::favorites

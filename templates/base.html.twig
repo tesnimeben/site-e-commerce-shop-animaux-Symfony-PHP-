@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HayawenTN - Animalerie en Ligne{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    {% block stylesheets %}
+     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    {% endblock %}
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header>
+        <div class="top-header">
+            <div class="header-container">
+                <div class="logo">
+                    <a href="{{ path('app_home') }}">
+                        <img src="{{ asset('image/loogo1.png') }}" alt="HayawenTN Logo">
+                    </a>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" placeholder="Recherche par nom ou catégorie...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <div class="user-icons">
+                      {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+            <div class="user-menu">
+                <button class="user-button">
+                    👤 {{ app.user.prenom }} {{ app.user.nom }}
+                </button>
+                <div class="user-dropdown">
+                    <p>Bonjour, {{ app.user.prenom }} !</p>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_admin_dashboard') }}">📊 Dashboard Admin</a>
+                    {% endif %}
+                    <a href="{{ path('app_mes_annonces') }}">📢 Mes Annonces</a>
+                    <a href="{{ path('app_annonce_ajouter') }}">➕ Nouvelle Annonce</a>
+                    <a href="{{ path('app_logout') }}">🚪 Déconnexion</a>
+                </div>
+            </div>
+        {% else %}
+            <a href="{{ path('app_login') }}" class=" login-btn"> <i class="fas fa-user"></i></a>
+        {% endif %}
+                    <a href="#" title="Panier">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge">0</span>
+                    </a>
+                    <a href="#" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <a href="#" title="Favoris">
+                        <i class="fas fa-heart"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+<nav class="main-nav">
+    <div class="nav-container">
+        <a href="/" class="{% if app.request.get('_route') == 'app_home' %}active{% endif %}">Accueil</a>
+        <a href="/animaux" class="{% if app.request.get('_route') == 'app_animaux' %}active{% endif %}">Animaux</a>
+        <a href="/nourriture" class="{% if app.request.get('_route') == 'app_nourriture' %}active{% endif %}">Nourriture</a>
+        <a href="/accessoires" class="{% if app.request.get('_route') == 'app_accessoires' %}active{% endif %}">Accessoires</a>
+        <a href="#">Vétérinaires</a>
+    </div>
+</nav>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="main-content">
+        {% block body %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>À Propos</h3>
+                <ul>
+                    <li><a href="#">Qui sommes-nous ?</a></li>
+                    <li><a href="#">Notre mission</a></li>
+                    <li><a href="#">Contactez-nous</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Catégories</h3>
+                <ul>
+                    <li><a href="#">Animaux</a></li>
+                    <li><a href="#">Nourriture</a></li>
+                    <li><a href="#">Accessoires</a></li>
+                    <li><a href="#">Vétérinaires</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Service Client</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Livraison</a></li>
+                    <li><a href="#">Retours</a></li>
+                    <li><a href="#">Garantie</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Suivez-nous</h3>
+                <div class="social-icons">
+                    <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 HayawenTN. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+ 
+</body>
+</html>

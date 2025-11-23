@@ -1,0 +1,37 @@
+security:
+    encoders:
+        App\Entity\User:
+            algorithm: bcrypt
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        main:
+            anonymous: ~
+            provider: app_user_provider
+            
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                # Redirection par défaut après connexion (sera overridé par le contrôleur)
+                default_target_path: app_home
+                # Toujours utiliser la redirection par défaut
+                always_use_default_target_path: false
+                
+            logout:
+                path: app_logout
+                target: app_home
+
+    # Protection des routes admin
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/inscription, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/connexion, roles: IS_AUTHENTICATED_ANONYMOUSLY }
